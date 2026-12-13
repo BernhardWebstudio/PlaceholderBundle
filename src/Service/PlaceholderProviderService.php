@@ -64,12 +64,10 @@ class PlaceholderProviderService
         switch ($mode) {
             case self::MODE_BASE_64:
                 return \base64_encode(\file_get_contents($outputfile));
-                break;
                 // alternative: serve the path to the controller instead.
                 // This way, the time used to serve can be reduced
             case self::MODE_RAW:
                 return \file_get_contents($outputfile);
-                break;
             case self::MODE_URL:
                 $url = "data:" . $this->getOutputMime() . ";utf8,";
                 if ($this->getOutputMime() === "image/svg+xml") {
@@ -81,7 +79,6 @@ class PlaceholderProviderService
             case self::MODE_PATH:
             default:
                 return $outputfile;
-                break;
         }
     }
 
@@ -175,7 +172,6 @@ class PlaceholderProviderService
         $data = \str_replace('%20', ' ', $data);
         $data = \str_replace('%3D', '=', $data);
         $data = \str_replace('%3A', ':', $data);
-        $data = \str_replace('%2F', '/', $data);
-        return $data;
+        return \str_replace('%2F', '/', $data);
     }
 }

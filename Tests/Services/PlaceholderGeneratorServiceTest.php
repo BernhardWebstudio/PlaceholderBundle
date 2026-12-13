@@ -66,7 +66,7 @@ class PlaceholderGeneratorServiceTest extends TestCase
 
     public function isGenerated(?PlaceholderGeneratorInterface $generator = null)
     {
-        if ($generator) {
+        if ($generator instanceof \BernhardWebstudio\PlaceholderBundle\Service\PlaceholderGeneratorInterface) {
             $out = PlaceholderTest::TEST_IMAGE_OUTPUT . $generator->getOutputExtension();
             $this->assertFalse(\file_exists($out));
             $generator->generate(PlaceholderTest::TEST_IMAGE_INPUT, $out);

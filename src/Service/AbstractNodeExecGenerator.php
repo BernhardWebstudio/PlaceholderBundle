@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace BernhardWebstudio\PlaceholderBundle\Service;
 
 use BernhardWebstudio\PlaceholderBundle\Service\PlaceholderGeneratorInterface;

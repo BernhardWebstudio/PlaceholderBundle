@@ -18,7 +18,12 @@ class PlaceholderPrepareCommandTest extends KernelTestCase
         $this->application = new Application(static::$kernel);
         $localContainer = static::$kernel->getContainer();
         $provider = $localContainer->get("bewe_placeholder.provider");
-        $this->application->add(new PlaceholderPrepareCommand($provider));
+        $prepareCommand = new PlaceholderPrepareCommand($provider);
+        if (method_exists($this->application, 'addCommand')) {
+            $this->application->addCommand($prepareCommand);
+        } else {
+            $this->application->add($prepareCommand);
+        }
     }
 
     public function testExecute()
